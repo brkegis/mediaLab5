@@ -28,6 +28,7 @@
 var sdpConstraints = { optional: [{RtpDataChannels: true}]  };
 var pc = new RTCPeerConnection(null);
 var dc;
+var remoteVideo = document.getElementById("remoteVideo");
 
 pc.ondatachannel  = function(e) {dc = e.channel; dcInit(dc)};
 pc.onicecandidate = function(e) {
@@ -70,6 +71,11 @@ var addMSG = function(msg, who) {
   $("<span>").html(msg).addClass("msg").appendTo(div);
   $("#chat-screen-wp").scrollTop($("#chat-screen").height());
 }
+
+pc.ontrack = function(event) {
+  // event.streams[0] is the incoming MediaStream
+  remoteVideo.srcObject = event.streams[0];
+};
 
 $("#create").click(createAnswerSDP);
 $("#msg").keypress(function(e) {if(e.which == 13) {sendMSG()}});
